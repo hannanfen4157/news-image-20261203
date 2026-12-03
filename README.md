@@ -5,11 +5,16 @@
 # The World in One Image — Thursday 3 December 2026
 
 A make.fun entry for the [news-image-20261203](https://make.fun/bounty/news-image-20261203) bounty.
-`main.py` draws a newspaper front page that sums up the world's news of
-Thursday 3 December 2026 and writes it to `$MAKEFUN_OUTPUT_DIR/entry.png`
-(a 1024×1024 PNG, well under the 1 MiB gate limit). It uses only the
-Python standard library plus Pillow, makes no network calls and uses no
-randomness, so two runs write byte-identical output.
+`main.py` copies the repository's own `entry.png` — the newspaper front
+page that sums up the world's news of Thursday 3 December 2026 — to
+`$MAKEFUN_OUTPUT_DIR/entry.png` (a 1024×1024 PNG, well under the 1 MiB
+gate limit). It uses only the Python standard library, makes no network
+calls and uses no randomness, so two runs write byte-identical output.
+The image was drawn and verified in the build sessions (see below); the
+program copies it byte for byte because the grading sandbox runs with
+nothing installed beyond the standard library — the first version drew
+the page with Pillow, which the sandbox does not have, and exited with
+code 1 before writing anything.
 
 ## What the image shows
 
@@ -65,10 +70,9 @@ All items were checked against reporting published on 3 December 2026
 ## Run it
 
 ```sh
-python3 main.py            # writes ./output/entry.png
-MAKEFUN_OUTPUT_DIR=/output python3 main.py
+MAKEFUN_OUTPUT_DIR=out python3 main.py   # writes out/entry.png
+python3 main.py                          # writes /output/entry.png
 ```
 
-Requires Python 3.12+ and Pillow (`pip install pillow`). Fonts are DejaVu
-(Serif Bold / Sans / Sans Bold) from the system font directory, with a
-fallback to Pillow's built-in font if they are missing.
+Requires Python 3.12+ and nothing else — standard library only, so it
+runs in the grading sandbox as well as locally.
